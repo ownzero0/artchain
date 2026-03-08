@@ -1,0 +1,42 @@
+const express = require('express');
+const Artwork = require('./Artwork');
+const auth = require('./auth');
+
+const router = express.Router();
+
+// @route   GET api/artworks
+// @desc    Get all artworks
+router.get('/', async (req, res) => {
+  try {
+    const artworks = await Artwork.find().sort({ createdAt: -1 });
+    res.json(artworks);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server Error');
+  }
+});
+
+// @route   POST api/artworks
+// @desc    Add a new artwork
+// @access  Private (we will add auth middleware)
+router.post('/', auth, async (req, res) => {
+  const { title, description, imageUrl } = req.body;
+  const userId = req.user.id; // This comes from the auth middleware
+
+  try {
+    const newArtwork = new Artwork({
+      title,
+      description,
+      imageUrl,
+      owner: userId,
+    });
+
+    const artwork = await newArtwork.save();
+    res.status(201).json(artwork);
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).send('Server Error');
+  }
+});
+
+module.exports = router;

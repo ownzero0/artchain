@@ -1,0 +1,279 @@
+.sell-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.sell-modal {
+  background: rgba(18, 18, 30, 0.92);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  position: relative;
+}
+
+.sell-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.7);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.sell-modal-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+.sell-modal-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.sell-modal-icon {
+  font-size: 2.4rem;
+  margin-bottom: 0.6rem;
+}
+
+.sell-modal-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.35rem;
+}
+
+.sell-modal-subtitle {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Artwork preview */
+.sell-artwork-preview {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  padding: 0.75rem;
+  margin-bottom: 1.4rem;
+}
+
+.sell-preview-image {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.sell-preview-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.sell-preview-title {
+  font-weight: 600;
+  color: #fff;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sell-preview-artist {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.78rem;
+}
+
+/* Form */
+.sell-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sell-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sell-form-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.65);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sell-price-input-wrapper {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+
+.sell-price-input-wrapper:focus-within {
+  border-color: rgba(0, 206, 209, 0.55);
+  box-shadow: 0 0 0 3px rgba(0, 206, 209, 0.1);
+}
+
+.sell-price-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  min-width: 0;
+}
+
+.sell-price-input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+  font-weight: 400;
+}
+
+/* Hide number input arrows */
+.sell-price-input::-webkit-outer-spin-button,
+.sell-price-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.sell-price-currency {
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: rgba(0, 206, 209, 0.85);
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+}
+
+.sell-form-error {
+  color: #f87171;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.sell-notice {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.38);
+  margin: 0;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Action buttons */
+.sell-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.sell-btn-cancel,
+.sell-btn-confirm {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.sell-btn-cancel {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sell-btn-cancel:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.sell-btn-confirm {
+  background: linear-gradient(135deg, #00b4d8, #00ced1);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 206, 209, 0.35);
+}
+
+.sell-btn-confirm:hover:not(:disabled) {
+  background: linear-gradient(135deg, #00c8f0, #00e8ea);
+  box-shadow: 0 6px 20px rgba(0, 206, 209, 0.5);
+  transform: translateY(-1px);
+}
+
+.sell-btn-cancel:disabled,
+.sell-btn-confirm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Checkmark success overlay */
+.sell-checkmark-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  border-radius: 20px;
+  background: rgba(18, 18, 30, 0.96);
+  z-index: 10;
+}
+
+.sell-checkmark-svg {
+  filter: drop-shadow(0 0 18px rgba(74, 222, 128, 0.45));
+}
+
+.sell-checkmark-label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #4ade80;
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* Hide form body after listing */
+.sell-modal-body--hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.sell-modal-body {
+  display: flex;
+  flex-direction: column;
+}

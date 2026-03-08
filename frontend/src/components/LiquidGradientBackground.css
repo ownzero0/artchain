@@ -1,0 +1,257 @@
+.liquid-gradient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.3) 0%, transparent 50%),
+    linear-gradient(135deg, #0f0f23 0%, #1a1a2e 25%, #16213e 50%, #0f3460 75%, #0a1a2e 100%);
+}
+
+.gradient-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.8;
+  mix-blend-mode: multiply;
+  animation: float 15s infinite ease-in-out;
+}
+
+.gradient-blob-1 {
+  width: 80vw;
+  height: 80vh;
+  background:
+    radial-gradient(circle,
+      rgba(102, 126, 234, 0.8) 0%,
+      rgba(102, 126, 234, 0.4) 40%,
+      transparent 70%
+    );
+  top: -20vh;
+  left: -20vw;
+  animation-delay: 0s;
+}
+
+.gradient-blob-2 {
+  width: 70vw;
+  height: 70vh;
+  background:
+    radial-gradient(circle,
+      rgba(118, 75, 162, 0.7) 0%,
+      rgba(118, 75, 162, 0.3) 45%,
+      transparent 70%
+    );
+  top: 20vh;
+  right: -15vw;
+  animation-delay: -5s;
+}
+
+.gradient-blob-3 {
+  width: 90vw;
+  height: 60vh;
+  background:
+    radial-gradient(ellipse,
+      rgba(240, 147, 251, 0.6) 0%,
+      rgba(240, 147, 251, 0.2) 40%,
+      transparent 70%
+    );
+  bottom: -10vh;
+  left: 10vw;
+  animation-delay: -10s;
+}
+
+.gradient-blob-4 {
+  width: 40vw;
+  height: 40vh;
+  background:
+    radial-gradient(circle,
+      rgba(245, 87, 108, 0.5) 0%,
+      rgba(245, 87, 108, 0.2) 50%,
+      transparent 70%
+    );
+  top: 60vh;
+  right: 20vw;
+  animation: float 20s infinite ease-in-out reverse;
+  animation-delay: -7s;
+}
+
+.gradient-blob-5 {
+  width: 50vw;
+  height: 35vh;
+  background:
+    radial-gradient(ellipse,
+      rgba(16, 185, 129, 0.4) 0%,
+      rgba(16, 185, 129, 0.1) 50%,
+      transparent 70%
+    );
+  top: 10vh;
+  left: 60vw;
+  animation: float 25s infinite ease-in-out;
+  animation-delay: -12s;
+}
+
+.gradient-blob-6 {
+  width: 35vw;
+  height: 50vh;
+  background:
+    radial-gradient(circle,
+      rgba(139, 69, 19, 0.3) 0%,
+      rgba(205, 133, 63, 0.2) 45%,
+      transparent 70%
+    );
+  bottom: 30vh;
+  left: -10vw;
+  animation: float 18s infinite ease-in-out;
+  animation-delay: -15s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateX(5vw) translateY(-8vh) scale(1.1) rotate(90deg);
+  }
+  50% {
+    transform: translateX(-3vw) translateY(5vh) scale(0.9) rotate(180deg);
+  }
+  75% {
+    transform: translateX(8vw) translateY(-3vh) scale(1.05) rotate(270deg);
+  }
+}
+
+/* Enhanced liquid movement */
+.gradient-blob-1 {
+  animation: liquidMove1 30s infinite ease-in-out;
+}
+
+.gradient-blob-2 {
+  animation: liquidMove2 35s infinite ease-in-out;
+}
+
+.gradient-blob-3 {
+  animation: liquidMove3 25s infinite ease-in-out;
+}
+
+@keyframes liquidMove1 {
+  0%, 100% {
+    transform: translateX(0) translateY(0) scale(1.2) rotate(0deg);
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  20% {
+    transform: translateX(15vw) translateY(-10vh) scale(1.4) rotate(72deg);
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+  40% {
+    transform: translateX(-10vw) translateY(15vh) scale(0.9) rotate(144deg);
+    border-radius: 50% 60% 30% 60% / 30% 60% 70% 40%;
+  }
+  60% {
+    transform: translateX(20vw) translateY(5vh) scale(1.6) rotate(216deg);
+    border-radius: 60% 30% 70% 40% / 60% 40% 30% 70%;
+  }
+  80% {
+    transform: translateX(-5vw) translateY(-20vh) scale(1.1) rotate(288deg);
+    border-radius: 40% 70% 40% 60% / 50% 30% 60% 70%;
+  }
+}
+
+@keyframes liquidMove2 {
+  0%, 100% {
+    transform: translateX(0) translateY(0) scale(1.1) rotate(0deg);
+    border-radius: 70% 30% 60% 40% / 40% 70% 30% 60%;
+  }
+  25% {
+    transform: translateX(-20vw) translateY(12vh) scale(1.3) rotate(90deg);
+    border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%;
+  }
+  50% {
+    transform: translateX(10vw) translateY(-15vh) scale(0.8) rotate(180deg);
+    border-radius: 60% 40% 70% 30% / 30% 60% 40% 70%;
+  }
+  75% {
+    transform: translateX(-15vw) translateY(8vh) scale(1.5) rotate(270deg);
+    border-radius: 30% 70% 40% 60% / 70% 30% 60% 40%;
+  }
+}
+
+@keyframes liquidMove3 {
+  0%, 100% {
+    transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+    border-radius: 50% 50% 50% 50% / 50% 50% 50% 50%;
+  }
+  16% {
+    transform: translateX(12vw) translateY(-8vh) scale(1.2) rotate(60deg);
+    border-radius: 70% 30% 40% 60% / 60% 40% 30% 70%;
+  }
+  33% {
+    transform: translateX(-8vw) translateY(18vh) scale(1.4) rotate(120deg);
+    border-radius: 30% 70% 60% 40% / 40% 60% 70% 30%;
+  }
+  50% {
+    transform: translateX(25vw) translateY(-5vh) scale(0.7) rotate(180deg);
+    border-radius: 60% 40% 30% 70% / 30% 70% 40% 60%;
+  }
+  66% {
+    transform: translateX(-12vw) translateY(-12vh) scale(1.3) rotate(240deg);
+    border-radius: 40% 60% 70% 30% / 70% 30% 60% 40%;
+  }
+  83% {
+    transform: translateX(8vw) translateY(10vh) scale(1.1) rotate(300deg);
+    border-radius: 70% 30% 50% 50% / 50% 50% 30% 70%;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .gradient-blob {
+    filter: blur(30px);
+  }
+
+  .gradient-blob-1 {
+    width: 100vw;
+    height: 60vh;
+  }
+
+  .gradient-blob-2 {
+    width: 80vw;
+    height: 50vh;
+  }
+
+  .gradient-blob-3 {
+    width: 90vw;
+    height: 40vh;
+  }
+
+  .gradient-blob-4 {
+    width: 60vw;
+    height: 30vh;
+  }
+
+  .gradient-blob-5 {
+    width: 70vw;
+    height: 25vh;
+  }
+
+  .gradient-blob-6 {
+    width: 50vw;
+    height: 35vh;
+  }
+}
+
+@media (max-width: 480px) {
+  .gradient-blob {
+    filter: blur(20px);
+    opacity: 0.6;
+  }
+}
+
+/* Performance optimizations */
+.liquid-gradient-bg * {
+  will-change: transform, border-radius, filter;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}

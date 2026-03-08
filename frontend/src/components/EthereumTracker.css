@@ -1,0 +1,132 @@
+.ethereum-tracker {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  padding: 1.5rem;
+  min-width: 280px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 1000;
+}
+
+.ethereum-tracker:hover {
+  background: rgba(0, 0, 0, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.tracker-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.tracker-icon {
+  font-size: 1.8rem;
+  margin-right: 0.8rem;
+  color: #667eea;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.tracker-title {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.tracker-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.price-display {
+  text-align: center;
+}
+
+.current-price {
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #0ae448 0%, #667eea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.loading {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+}
+
+.price-change {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.price-change.positive {
+  background: rgba(10, 228, 72, 0.2);
+  color: #0ae448;
+  border: 1px solid rgba(10, 228, 72, 0.3);
+}
+
+.price-change.negative {
+  background: rgba(255, 59, 48, 0.2);
+  color: #ff3b30;
+  border: 1px solid rgba(255, 59, 48, 0.3);
+}
+
+.network-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.status-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-indicator.online {
+  background: #0ae448;
+  box-shadow: 0 0 6px rgba(10, 228, 72, 0.6);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(10, 228, 72, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(10, 228, 72, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(10, 228, 72, 0);
+  }
+}
+
+@media (max-width: 768px) {
+  .ethereum-tracker {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin: 1rem;
+    width: calc(100% - 2rem);
+    min-width: auto;
+  }
+}

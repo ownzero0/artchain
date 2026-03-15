@@ -1,5 +1,100 @@
 /* Gallery Component - ArtChain Theme */
 
+/* Section layout */
+.gallery-section {
+  width: 100%;
+  margin-bottom: 2rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  transform: none !important;
+}
+
+.section-header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transform: none !important;
+}
+
+.section-icon-large {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.section-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.2rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: none !important;
+}
+
+.section-subtitle {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+}
+
+.section-count {
+  background: rgba(102, 126, 234, 0.3);
+  color: #a29bfe;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.5rem;
+  border-radius: 20px;
+  border: 1px solid rgba(102, 126, 234, 0.4);
+}
+
+/* Animated add section */
+.animated-add-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 3rem 0;
+}
+
+.animated-plus-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  transform-origin: center center;
+}
+
+.animated-plus {
+  font-size: 3rem;
+  color: rgba(102, 126, 234, 0.7);
+  line-height: 1;
+  display: block;
+  transform-origin: center center;
+}
+
+.add-text {
+  text-align: center;
+}
+
+.add-text h3 {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.1rem;
+  margin: 0 0 0.3rem 0;
+}
+
+.add-text p {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
 .gallery-page {
   padding: 0;
   width: 100%;

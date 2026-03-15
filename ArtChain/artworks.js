@@ -106,6 +106,7 @@ router.post('/', auth, (req, res, next) => {
       price: price ? parseFloat(price) : undefined,
       isForSale: isForSale === 'true' || isForSale === true,
       currency: currency || 'ETH',
+      approved: true,
     });
 
     const artwork = await newArtwork.save();

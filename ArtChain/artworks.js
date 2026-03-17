@@ -164,7 +164,11 @@ router.put('/:id', auth, async (req, res) => {
     if (period) artwork.period = period;
     if (collection) artwork.collection = collection;
     if (price !== undefined) artwork.price = parseFloat(price);
-    if (isForSale !== undefined) artwork.isForSale = isForSale === 'true' || isForSale === true;
+    if (isForSale !== undefined) {
+      artwork.isForSale = isForSale === 'true' || isForSale === true;
+      // auto-approve when listing for sale so it appears in marketplace
+      if (artwork.isForSale) artwork.approved = true;
+    }
     if (currency) artwork.currency = currency;
 
     // update verification fields

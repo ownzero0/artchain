@@ -122,25 +122,27 @@ const PurchaseModal = ({ artwork, web3, contract, account, onClose, onPurchaseCo
 
       setTransactionHash(txHash);
 
-      // record purchase in backend
+      // record purchase in backend and transfer ownership
       const token = localStorage.getItem('artchain_token');
       if (token && artwork.id) {
-        try {
-          await fetch(`${API_BASE_URL}/api/artworks/${artwork.id}/purchase`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'x-auth-token': token,
-            },
-            body: JSON.stringify({
-              transactionHash: txHash,
-              buyerWallet: activeAccount,
-              price: priceInEth,
-            }),
-          });
-        } catch (backendErr) {
-          console.warn('Backend update failed, but blockchain transaction succeeded:', backendErr);
+        const backendRes = await fetch(`${API_BASE_URL}/api/artworks/${artwork.id}/purchase`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-auth-token': token,
+          },
+          body: JSON.stringify({
+            transactionHash: txHash,
+            buyerWallet: activeAccount,
+            price: priceInEth,
+          }),
+        });
+        if (!backendRes.ok) {
+          const errData = await backendRes.json().catch(() => ({}));
+          throw new Error(errData.msg || 'Ownership transfer failed on server');
         }
+      } else if (!token) {
+        throw new Error('You must be logged in to complete a purchase');
       }
 
       setStep(3);

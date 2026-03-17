@@ -563,8 +563,9 @@ const AppContent = () => {
             ? backendArtworks
             : backendArtworks.filter(artwork => {
                 if (artwork.rejected === true) return false;
-                const ownerMatch = artwork.ownerWalletAddress && currentUserAccount &&
-                  artwork.ownerWalletAddress.toLowerCase() === currentUserAccount.toLowerCase();
+                const walletAddr = artwork.ownerWalletAddress || artwork.owner?.walletAddress || '';
+                const ownerMatch = walletAddr && currentUserAccount &&
+                  walletAddr.toLowerCase() === currentUserAccount.toLowerCase();
                 const ownerIdMatch = artwork.owner && currentUserId &&
                   (artwork.owner._id || artwork.owner).toString() === currentUserId.toString();
                 return ownerMatch || ownerIdMatch;
@@ -594,7 +595,7 @@ const AppContent = () => {
               collection: artwork.collection || 'user-created',
               price: artwork.price || '0',
               description: artwork.description,
-              owner: artwork.ownerWalletAddress || '',
+              owner: artwork.ownerWalletAddress || artwork.owner?.walletAddress || '',
               creatorId: artwork.owner?._id || artwork.owner,
               creatorEmail: artwork.owner?.email || null,
               ownerName: artwork.owner?.fullName || null,

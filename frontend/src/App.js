@@ -1,6 +1,6 @@
 /* global BigInt */
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import Web3 from 'web3';
 import { gsap } from 'gsap';
 
@@ -31,6 +31,7 @@ const weiHexToEth = (hexWei) => {
 
 const AppContent = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [web3, setWeb3] = useState(null);
   const [contract, setContract] = useState(null);
   const [account, setAccount] = useState('');
@@ -42,6 +43,13 @@ const AppContent = () => {
   const [currentUser, setCurrentUser] = useState(null);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authModalKey, setAuthModalKey] = useState(0);
+
+  // save current path whenever user navigates (so refresh restores it)
+  useEffect(() => {
+    if (isAuthenticated && location.pathname && location.pathname !== '/') {
+      localStorage.setItem('artchain_last_path', location.pathname);
+    }
+  }, [location.pathname, isAuthenticated]);
 
   // re-fetch balance whenever web3 and account are both available
   useEffect(() => {
@@ -85,18 +93,15 @@ const AppContent = () => {
     sessionStorage.setItem('artchain_session_id', sessionId);
     localStorage.setItem('artchain_last_session', sessionId);
 
-    // add multiple event listeners for logout
+    // save current path on unload so we can restore it after refresh
     const handleBeforeUnload = () => {
-      localStorage.removeItem('artchain_auth');
-      localStorage.removeItem('artchain_session');
-      sessionStorage.clear();
+      const path = window.location.pathname;
+      if (path && path !== '/') {
+        localStorage.setItem('artchain_last_path', path);
+      }
     };
 
-    const handleUnload = () => {
-      localStorage.removeItem('artchain_auth');
-      localStorage.removeItem('artchain_session');
-      sessionStorage.clear();
-    };
+    const handleUnload = () => {};
 
     const handleVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
@@ -168,6 +173,11 @@ const AppContent = () => {
       setCurrentUser(authData);
       setIsAuthenticated(true);
       setIsKYCVerified(authData.kycVerified || false);
+      // restore last visited page after refresh
+      const lastPath = localStorage.getItem('artchain_last_path');
+      if (lastPath && lastPath !== '/') {
+        navigate(lastPath, { replace: true });
+      }
     } else {
       // clear invalid session
       localStorage.removeItem('artchain_auth');
@@ -246,6 +256,7 @@ const AppContent = () => {
     localStorage.removeItem('artchain_auth');
     localStorage.removeItem('artchain_session');
     localStorage.removeItem('artchain_last_session');
+    localStorage.removeItem('artchain_last_path');
     sessionStorage.clear();
     setCurrentUser(null);
     setIsAuthenticated(false);

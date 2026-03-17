@@ -61,7 +61,7 @@ const Gallery = ({
       );
     }
 
-    setFilteredArtworks(artworks);
+    setFilteredArtworks([...artworks]);
 
     // animate gallery items on load (with delay)
     gsap.fromTo('.artwork-card',
@@ -140,14 +140,15 @@ const Gallery = ({
   }, [artworks, loadArtworks]);
 
   const handleSearch = (searchTerm, filters) => {
-    let filtered = artworks;
+    let filtered = [...artworks];
 
     // search by title, artist, or description
     if (searchTerm) {
+      const term = searchTerm.toLowerCase();
       filtered = filtered.filter(artwork =>
-        artwork.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        artwork.artist.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        artwork.description.toLowerCase().includes(searchTerm.toLowerCase())
+        (artwork.title || '').toLowerCase().includes(term) ||
+        (artwork.artist || '').toLowerCase().includes(term) ||
+        (artwork.description || '').toLowerCase().includes(term)
       );
     }
 
@@ -164,13 +165,13 @@ const Gallery = ({
       filtered = filtered.filter(artwork => artwork.aiVerified === isAuthenticated);
     }
 
-    // sort by selected option
+    // sort by selected option — always spread to new array so React detects the change
     if (filters.sortBy === 'newest') {
-      filtered = filtered.sort((a, b) => Number(b.timestamp) - Number(a.timestamp));
+      filtered = [...filtered].sort((a, b) => Number(b.timestamp) - Number(a.timestamp));
     } else if (filters.sortBy === 'oldest') {
-      filtered = filtered.sort((a, b) => Number(a.timestamp) - Number(b.timestamp));
+      filtered = [...filtered].sort((a, b) => Number(a.timestamp) - Number(b.timestamp));
     } else if (filters.sortBy === 'rating') {
-      filtered = filtered.sort((a, b) => Number(b.averageRating) - Number(a.averageRating));
+      filtered = [...filtered].sort((a, b) => Number(b.averageRating) - Number(a.averageRating));
     }
 
     setFilteredArtworks(filtered);

@@ -224,6 +224,7 @@ const Marketplace = ({ account, web3, contract, currentUser, loadArtworks: reloa
                 image_url: imageUrl,
                 imageUrl: imageUrl,
                 owner: artwork.ownerWalletAddress || artwork.owner?.walletAddress || '',
+                ownerId: (artwork.owner?._id || artwork.owner)?.toString() || '',
                 creatorWalletAddress: artwork.creatorWalletAddress || artwork.owner?.walletAddress || '',
                 creator: { name: artwork.artist },
                 isForSale: artwork.isForSale,
@@ -357,16 +358,10 @@ const Marketplace = ({ account, web3, contract, currentUser, loadArtworks: reloa
         alert('Admin accounts cannot make purchases');
         return;
       }
-      // check if user is the current owner
-      const artworkOwner = (artwork.owner || artwork.ownerWalletAddress || '').toLowerCase();
-      if (artworkOwner && artworkOwner === account.toLowerCase()) {
+      // compare by user ID (wallet address is unreliable after Hardhat reset)
+      const currentUserId = (currentUser?._id || currentUser?.id || '').toString();
+      if (artwork.ownerId && currentUserId && artwork.ownerId === currentUserId) {
         alert('You cannot purchase your own artwork');
-        return;
-      }
-      // check if user is the original creator
-      const creator = (artwork.creatorWalletAddress || '').toLowerCase();
-      if (creator && creator === account.toLowerCase()) {
-        alert('You cannot purchase an artwork you created');
         return;
       }
       setSelectedArtwork(artwork);

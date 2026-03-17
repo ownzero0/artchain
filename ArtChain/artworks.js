@@ -232,6 +232,7 @@ router.put('/:id/approve', [auth, adminAuth], async (req, res) => {
 
     artwork.approved = true;
     artwork.rejected = false;
+    artwork.isForSale = true;
     artwork.approvedBy = req.user.id;
     artwork.approvalDate = new Date();
     artwork.rejectionReason = undefined;
